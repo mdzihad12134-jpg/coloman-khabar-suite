@@ -227,7 +227,7 @@ class LiveCameraActivity : AppCompatActivity(), SurfaceHolder.Callback, ConnectC
         if (!rtmpCamera2.isOnPreview) {
             val (w, h, bitrate) = store.getResolutionAndBitrate()
             rtmpCamera2.prepareAudio(128 * 1024, 44100, true)
-            rtmpCamera2.prepareVideo(w, h, 30, bitrate, false, 2, 0)
+            rtmpCamera2.prepareVideo(w, h, 30, bitrate, 2, 0)
             rtmpCamera2.startPreview()
             applyViewOverlay()
         }
@@ -241,8 +241,15 @@ class LiveCameraActivity : AppCompatActivity(), SurfaceHolder.Callback, ConnectC
 
     private fun applyViewOverlay() {
         runCatching {
+            val size = rtmpCamera2.glInterface.encoderSize
+            if (size.x > 0 && size.y > 0) {
+                val wSpec = View.MeasureSpec.makeMeasureSpec(size.x, View.MeasureSpec.EXACTLY)
+                val hSpec = View.MeasureSpec.makeMeasureSpec(size.y, View.MeasureSpec.EXACTLY)
+                binding.streamOverlayContainer.measure(wSpec, hSpec)
+                binding.streamOverlayContainer.layout(0, 0, size.x, size.y)
+            }
             val filter = ViewFilterRender()
-            filter.setView(binding.streamOverlayContainer)
+            filter.view = binding.streamOverlayContainer
             filter.setScale(100f, 100f)
             viewFilter = filter
             rtmpCamera2.glInterface.setFilter(filter)
@@ -265,7 +272,7 @@ class LiveCameraActivity : AppCompatActivity(), SurfaceHolder.Callback, ConnectC
         if (!rtmpCamera2.isRecording) {
             val (w, h, bitrate) = store.getResolutionAndBitrate()
             rtmpCamera2.prepareAudio(128 * 1024, 44100, true)
-            rtmpCamera2.prepareVideo(w, h, 30, bitrate, false, 2, 0)
+            rtmpCamera2.prepareVideo(w, h, 30, bitrate, 2, 0)
         }
         binding.tvStreamStatus.text = "সংযুক্ত হচ্ছে..."
         rtmpCamera2.startStream(url)
