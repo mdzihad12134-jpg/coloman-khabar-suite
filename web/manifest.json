@@ -1,0 +1,18 @@
+{
+  "name": "চলমান খবর সন্দ্বীপ — স্টুডিও",
+  "short_name": "চলমান খবর",
+  "description": "চলমান খবর সন্দ্বীপের নিজস্ব নিউজ ও স্পোর্টস স্টুডিও, ফটোকার্ড, লাইভ স্কোরবোর্ড, MOJO ক্যাম ও ই-পেপার অ্যাপ",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0D12",
+  "theme_color": "#DC2626",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

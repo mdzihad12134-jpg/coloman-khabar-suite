@@ -1,0 +1,14 @@
+<resources>
+    <color name="bg_dark">#0C0E13</color>
+    <color name="surface">#151821</color>
+    <color name="surface_2">#1E222E</color>
+    <color name="brand_red">#E11D2E</color>
+    <color name="brand_red_dark">#991B1B</color>
+    <color name="accent_green">#10B981</color>
+    <color name="accent_gold">#FACC15</color>
+    <color name="accent_blue">#2563EB</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_muted">#9CA3AF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>
