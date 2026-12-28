@@ -25,8 +25,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses & ensure API 35
+        run: |
+          SDK_BIN="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDK_BIN" ]; then
+            yes | "$SDK_BIN" --licenses > /dev/null 2>&1 || true
+            "$SDK_BIN" "platforms;android-35" "build-tools;35.0.0" > /dev/null 2>&1 || true
+          fi
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
